@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Репетитор по английскому языку | Татьяна</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FFC107; /* Bright Yellow */
+            --primary-hover: #FFB300;
+            --secondary: #2C3E50; /* Dark Blue */
+            --accent: #E67E22; /* Orange */
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #F9FAFB;
+            --white: #FFFFFF;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--secondary);
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 193, 7, 0.6);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFFFFF 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-image img {
+            border-radius: var(--radius);
+            box-shadow: 20px 20px 0px var(--primary);
+            transition: transform 0.3s;
+        }
+        
+        .hero-image img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Problems */
+        .problems {
+            background-color: #FFF0F0;
+        }
+
+        .problems-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .problem-item {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .problem-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .solution-box {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Methodology */
+        .methodology-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .method-list li {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .method-list h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .price-card {
+            background: var(--white);
+            border: 1px solid #eee;
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .price-card.popular {
+            background: var(--secondary);
+            color: var(--white);
+        }
+        
+        .price-card.popular h3, .price-card.popular p, .price-card.popular li {
+            color: var(--white);
+        }
+
+        .price-card.popular .price {
+            color: var(--primary);
+        }
+
+        .price-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .price-features {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .price-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--bg-light);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .review-card::before {
+            content: """;
+            font-size: 5rem;
+            color: var(--primary);
+            opacity: 0.3;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-family: serif;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 80px 0 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            font-size: 1.2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .hero-content, .about-grid, .methodology-grid, .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .hero-text {
+                text-align: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-text p {
+                margin: 0 auto 30px;
+            }
+
+            .hero-image {
+                order: -1;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .hero-image img {
+                box-shadow: 10px 10px 0px var(--primary);
+            }
+
+            .nav-links {
+                display: none; /* Simple hide for mobile for this demo */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">English<span>Tutor</span></div>
+            <nav class="nav-links">
+                <a href="#about">Обо мне</a>
+                <a href="#problems">Проблемы</a>
+                <a href="#methodology">Методика</a>
+                <a href="#pricing">Цены</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <a href="#contacts" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">Связаться</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Английский язык для школьников: от двойки до отличника</h1>
+                <p>30 лет опыта, 23 года в гимназии. Помогу освоить школьную программу, подтянуть оценки и полюбить язык без стресса.</p>
+                <a href="#contacts" class="btn btn-primary">Записаться на пробный урок</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://image.qwenlm.ai/public_source/998a1795-7ba2-486b-8321-e0c81498920e/1cf6e2622-a57e-4c69-91a5-bf866dee3e2d.png" alt="Репетитор Татьяна">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Почему родители выбирают меня?</h2>
+                <p>Профессиональный подход и любовь к своему делу</p>
+            </div>
+            <div class="about-grid">
+                <div>
+                    <p style="margin-bottom: 20px; font-size: 1.1rem;">
+                        Меня зовут Татьяна, и я профессиональный педагог со стажем более 30 лет. Я знаю школьную программу изнутри, понимаю требования учителей и критерии оценивания.
+                    </p>
+                    <p style="margin-bottom: 20px; font-size: 1.1rem;">
+                        Мои ученики не просто зубрят слова, а понимают логику языка. Несмотря на большой опыт, я активно использую современные технологии и интерактивные методы обучения.
+                    </p>
+                </div>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <span class="stat-number">30+</span>
+                        <span>лет практики</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">23</span>
+                        <span>года в гимназии</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">100%</span>
+                        <span>вовлеченность</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">500+</span>
+                        <span>учеников</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section id="problems" class="problems">
+        <div class="container">
+            <div class="section-title">
+                <h2>Знакомые ситуации?</h2>
+                <p>Я понимаю боли родителей и знаю, как их решить</p>
+            </div>
+            
+            <div class="problems-list">
+                <div class="problem-item">
+                    <div class="problem-icon">❌</div>
+                    <div>
+                        <strong>Непонимание</strong>
+                        <p>Ребенок не понимает объяснений школьного учителя.</p>
+                    </div>
+                </div>
+                <div class="problem-item">
+                    <div class="problem-icon">❌</div>
+                    <div>
+                        <strong>Ошибки</strong>
+                        <p>Постоянные ошибки в грамматике и домашней работе.</p>
+                    </div>
+                </div>
+                <div class="problem-item">
+                    <div class="problem-icon">❌</div>
+                    <div>
+                        <strong>Страх</strong>
+                        <p>Страх говорить на английском и отвечать у доски.</p>
+                    </div>
+                </div>
+                <div class="problem-item">
+                    <div class="problem-icon">❌</div>
+                    <div>
+                        <strong>Оценки</strong>
+                        <p>Низкие оценки, которые портят аттестат.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="solution-box">
+                ✅ Я помогаю закрыть пробелы в знаниях, разбираю сложные темы простым языком и создаю ситуацию успеха для каждого ученика.
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section id="methodology">
+        <div class="container">
+            <div class="methodology-grid">
+                <div class="hero-image">
+                    <img src="https://image.qwenlm.ai/public_source/998a1795-7ba2-486b-8321-e0c81498920e/17f18e6ae-33ee-4a60-9be4-c55b135b44e1.png" alt="Учебный процесс" style="border-radius: var(--radius); box-shadow: var(--shadow);">
+                </div>
+                <div>
+                    <div class="section-title" style="text-align: left; margin-bottom: 30px;">
+                        <h2>Как проходят занятия?</h2>
+                        <p style="margin: 0;">Я не использую скучные шаблоны. Каждый урок строится индивидуально.</p>
+                    </div>
+                    
+                    <ul class="method-list">
+                        <li>
+                            <h3>Авторские материалы</h3>
+                            <p>Я сама разрабатываю учебные пособия и карточки, идеально подходящие под школьную программу. Вам не нужно тратить деньги на дорогие учебники.</p>
+                        </li>
+                        <li>
+                            <h3>Современные технологии</h3>
+                            <p>Используем интерактивные доски, онлайн-тренажеры и мобильные приложения для закрепления материала в игровой форме.</p>
+                        </li>
+                        <li>
+                            <h3>Комфортная атмосфера</h3>
+                            <p>На моих уроках не страшно ошибаться. Ошибка — это шаг к знанию.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" style="background-color: var(--bg-light);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Условия обучения</h2>
+                <p>Выберите удобный формат занятий</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <!-- Card 1 -->
+                <div class="price-card">
+                    <h3>Индивидуально онлайн</h3>
+                    <span class="price">1500 ₽</span>
+                    <ul class="price-features">
+                        <li>✅ Персональный план</li>
+                        <li>✅ Гибкий график</li>
+                        <li>✅ Занятия из дома</li>
+                    </ul>
+                    <a href="#contacts" class="btn btn-outline">Узнать свободные окна</a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="price-card popular">
+                    <div style="position: absolute; top: 0; right: 0; background: var(--primary); color: var(--secondary); padding: 5px 15px; font-weight: bold; font-size: 0.8rem; border-bottom-left-radius: 10px;">ХИТ</div>
+                    <h3>Индивидуально офлайн</h3>
+                    <span class="price">2000 ₽</span>
+                    <ul class="price-features">
+                        <li>✅ В уютном кабинете</li>
+                        <li>✅ Полное погружение</li>
+                        <li>✅ Личный контакт</li>
+                    </ul>
+                    <a href="#contacts" class="btn btn-primary">Узнать свободные окна</a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="price-card">
+                    <h3>Мини-группы</h3>
+                    <span class="price">1000 ₽</span>
+                    <ul class="price-features">
+                        <li>✅ До 3 человек</li>
+                        <li>✅ Языковая среда</li>
+                        <li>✅ Выгодная стоимость</li>
+                    </ul>
+                    <a href="#contacts" class="btn btn-outline">Узнать свободные окна</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Истории успеха</h2>
+                <p>Отзывы родителей моих учеников</p>
+            </div>
+            
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <p>«Спасибо Татьяне! За полгода сын исправил тройку на твердую четверку, перестал бояться отвечать у доски. Очень грамотный подход и доброе отношение.»</p>
+                    <div class="review-author">
+                        <div class="review-avatar">М</div>
+                        <span>Марина, мама 7-классника</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <p>«Дочь наконец-то начала любить английский. Татьяна объясняет так понятно, что даже сложные времена становятся простыми. Рекомендую!»</p>
+                    <div class="review-author">
+                        <div class="review-avatar">О</div>
+                        <span>Ольга, мама 9-классницы</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <p>«Готовились к ОГЭ. Результатом довольны, сдали на отлично. Спасибо за терпение и профессионализм!»</p>
+                    <div class="review-author">
+                        <div class="review-avatar">Е</div>
+                        <span>Елена, мама выпускника</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-cta">
+                    <h2>Готовы улучшить оценки по английскому?</h2>
+                    <p style="margin-bottom: 30px; opacity: 0.9;">Запишитесь на диагностический урок. Я определю уровень знаний ребенка и составлю план обучения.</p>
+                    <a href="https://wa.me/79990000000" class="btn btn-primary">Написать в WhatsApp</a>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <span>+7 (999) 000-00-00</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <span>vasha@pochta.ru</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <span>г. Москва, ул. Примерная, д. 1</span>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Репетитор по английскому языку Татьяна. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Apply fade-in effect to sections
+        document.querySelectorAll('section').forEach((section) => {
+            section.style.opacity = 0;
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'all 0.6s ease-out';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
+
